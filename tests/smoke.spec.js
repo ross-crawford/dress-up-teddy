@@ -15,12 +15,13 @@ test('dress, surprise, bath, bedtime', async ({ page }) => {
     await expect(layer(slot)).toBeVisible();
   }
 
-  // Tapping the open category again cycles to the next item.
-  const before = await layer('accessory').getAttribute('data-item');
+  // Tapping the open category again closes its items, and the outfit stays on.
   await tap('#bar [data-id="accessory"]');
-  await expect(layer('accessory')).not.toHaveAttribute('data-item', before);
+  await expect(page.locator('#strip button')).toHaveCount(0);
+  await expect(layer('accessory')).toBeVisible();
 
   // Tapping the tile of the item he's wearing takes just that item off.
+  await tap('#bar [data-id="accessory"]');
   await tap('#strip button.on');
   await expect(layer('accessory')).toBeHidden();
   await expect(layer('hat')).toBeVisible();

@@ -129,10 +129,11 @@ function takeOff(item) {
 
 const ACTIONS = {
   teddy() { play('giggle'); anim(bear, 'wiggle'); face('giggle', 600); },
+  // Tapping a category opens its items; tapping it again closes them.
   slot(id) {
-    if (openSlot !== id) { openSlot = id; render(); return play('pop'); }
-    const items = slotItems(id), i = items.findIndex(x => x.id === outfit[id]);
-    wear(items[(i + 1) % items.length]);
+    openSlot = openSlot === id ? null : id;
+    render();
+    play('pop');
   },
   item(id) {
     const item = byId(id);
