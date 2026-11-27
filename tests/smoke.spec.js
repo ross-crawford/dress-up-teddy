@@ -56,4 +56,23 @@ test('dress, surprise, bath, bedtime', async ({ page }) => {
   await tap('#teddy');
   await expect(layer('hat')).toHaveAttribute('data-item', 'nightcap');
   await expect(page.locator('body')).toHaveClass(/asleep/);
+
+  // Grown-up settings open after holding the corner gear for 3s.
+  const openSettings = async () => {
+    await page.locator('#corner').hover();
+    await page.mouse.down();
+    await page.clock.runFor(3100);
+    await page.mouse.up();
+    await expect(page.locator('#parent')).toBeVisible();
+  };
+  await openSettings();
+  await page.click('#reset');
+  await expect(page.locator('body')).not.toHaveClass(/asleep/);
+  await expect(layer('hat')).toBeHidden();
+
+  await openSettings();
+  await page.click('#bedtime');
+  await page.clock.runFor(2000);
+  await expect(page.locator('body')).toHaveClass(/asleep/);
+  await expect(layer('hat')).toHaveAttribute('data-item', 'nightcap');
 });

@@ -170,6 +170,7 @@ function startSession() {
   sessionTimer = setTimeout(bedtime, settings.minutes * 60000);
 }
 function bedtime() {
+  clearTimeout(sessionTimer); // "Bedtime now" mustn't leave the session timer to fire a second bedtime later
   asleep = true; openSlot = null; render();
   play('yawn'); anim(bear, 'yawn'); face('yawn');
   sessionTimer = setTimeout(() => {
@@ -201,10 +202,16 @@ document.addEventListener('click', e => {
 // Parent area: hold top-left corner 3s.
 const minutes = $('#minutes'), volume = $('#volume'), corner = $('#corner');
 let holdTimer;
+const endHold = () => { clearTimeout(holdTimer); corner.classList.remove('holding'); };
 corner.addEventListener('pointerdown', () => {
-  holdTimer = setTimeout(() => { minutes.value = settings.minutes; volume.value = settings.volume; dlg.showModal(); }, 3000);
+  corner.classList.add('holding'); // fills the ring over the same 3s
+  holdTimer = setTimeout(() => {
+    endHold();
+    minutes.value = settings.minutes; volume.value = settings.volume;
+    dlg.showModal();
+  }, 3000);
 });
-for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) corner.addEventListener(ev, () => clearTimeout(holdTimer));
+for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) corner.addEventListener(ev, endHold);
 minutes.addEventListener('change', () => {
   settings.minutes = Math.min(120, Math.max(1, +minutes.value || 10));
   minutes.value = settings.minutes;
@@ -213,6 +220,7 @@ minutes.addEventListener('change', () => {
 });
 volume.addEventListener('input', () => { settings.volume = +volume.value; setVolume(settings.volume); save(); });
 $('#reset').addEventListener('click', () => { dlg.close(); wake(); });
+$('#bedtime').addEventListener('click', () => { dlg.close(); unlock(); if (!asleep) bedtime(); });
 setVolume(settings.volume);
 
 // Lockdown where the browser allows it.
