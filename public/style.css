@@ -1,0 +1,221 @@
+:root {
+  --edge: 40px; --tap: clamp(96px, 11vmin, 128px); --gap: 16px;
+  --ink: #4a2a1a; --felt: #fff6e6; --stitch: #c9844a; --sun: #ffd36e;
+  --wall: #8fc9b9; --floor: #5f9e8f;
+  --round: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, sans-serif;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; }
+
+/* Lockdown: no selection, callouts, zoom, scroll or pull-to-refresh. */
+html, body {
+  margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  background: var(--wall); color: var(--ink); font-family: var(--round);
+}
+img { -webkit-user-drag: none; }
+
+/* Nothing playable within --edge of the screen edges (palm touches). */
+body {
+  display: flex; flex-direction: column; gap: var(--gap);
+  padding: max(var(--edge), env(safe-area-inset-top)) max(var(--edge), env(safe-area-inset-right))
+           max(var(--edge), env(safe-area-inset-bottom)) max(var(--edge), env(safe-area-inset-left));
+}
+
+/* ---------- Scene: a quiet felt bedroom ---------- */
+#scene {
+  position: fixed; inset: 0;
+  background: var(--grain), radial-gradient(circle, #ffffff2e 0 3px, transparent 3.5px) 0 0 / 56px 56px, var(--wall);
+  transition: background-color 3s;
+}
+.floor {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 40%;
+  border-top: 7px solid #4f8a7c;
+  background: var(--grain), repeating-linear-gradient(90deg, transparent 0 150px, #00000012 150px 153px), var(--floor);
+  transition: background-color 3s, border-color 3s;
+}
+/* One swoop repeated sideways at a fixed height, so it is never cropped whatever the screen shape. */
+.bunting {
+  position: absolute; top: 0; left: 0; width: 100%; height: clamp(64px, 10vmin, 110px);
+  background: repeat-x center top / auto 100%; transition: opacity 3s;
+}
+.window { position: absolute; top: 14%; right: 7%; width: clamp(84px, 13vmin, 150px); }
+.window .pane { fill: #bfe6ff; transition: fill 3s; }
+.window .day, .window .night { transition: opacity 3s; }
+.window .night { opacity: 0; }
+
+/* ---------- Teddy ---------- */
+#stage, #strip, #bar { position: relative; z-index: 1; }
+#stage { flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; }
+#teddy { position: relative; width: min(100cqw, 100cqh); aspect-ratio: 1; cursor: pointer; transition: filter 3s; }
+.rug, .body { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#bear { position: absolute; inset: 0; transform-origin: 50% 96%; animation: breathe 3.6s ease-in-out infinite; }
+#fx { position: absolute; inset: 0; pointer-events: none; }
+
+.f { fill: var(--fur); transition: fill .4s; }
+.l { fill: var(--fur-light); transition: fill .4s; }
+.sd { stroke: var(--fur-dark); }
+
+.face { display: none; }
+#teddy[data-face="happy"] .face.happy, #teddy[data-face="giggle"] .face.giggle,
+#teddy[data-face="surprised"] .face.surprised, #teddy[data-face="yawn"] .face.yawn,
+#teddy[data-face="sleepy"] .face.sleepy { display: inline; }
+
+.eyes { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite 1s; }
+.ear-l { transform-box: fill-box; transform-origin: 75% 90%; animation: twitch 7s ease-in-out infinite 2.5s; }
+
+.layer { position: absolute; transform: translate(-50%, -50%); pointer-events: none; }
+.layer > * { display: block; width: 100%; height: auto; overflow: visible; }
+.layer.pop { animation: pop .45s ease-out; }
+.layer.unpop { animation: unpop .22s ease-in forwards; }
+
+/* Reactions: breathe runs on `scale`, reactions on `transform`, so they combine. */
+#bear.happy  { animation: hop .5s ease-out, breathe 3.6s ease-in-out infinite; }
+#bear.wiggle { animation: wiggle .5s ease-in-out, breathe 3.6s ease-in-out infinite; }
+#bear.spin   { animation: spin .55s ease-in-out, breathe 3.6s ease-in-out infinite; }
+#bear.yawn   { animation: yawn 1.8s ease-in-out, breathe 3.6s ease-in-out infinite; }
+
+@keyframes breathe { 50% { scale: 1.012 1.022; } }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.1); } }
+@keyframes twitch { 0%, 88%, 100% { transform: rotate(0); } 91% { transform: rotate(-10deg); } 94% { transform: rotate(5deg); } 97% { transform: rotate(0); } }
+@keyframes pop {
+  0% { scale: .2; opacity: 0; }
+  40% { scale: 1.14 .86; opacity: 1; }
+  65% { scale: .94 1.07; }
+  85% { scale: 1.03 .98; }
+  100% { scale: 1; }
+}
+@keyframes unpop { 30% { scale: 1.12 .9; } to { scale: .2; opacity: 0; } }
+@keyframes hop {
+  20% { transform: scale(1.06, .92); }
+  50% { transform: translateY(-6%) scale(.96, 1.05); }
+  80% { transform: translateY(0) scale(1.03, .97); }
+}
+@keyframes wiggle {
+  20% { transform: rotate(-5deg); } 40% { transform: rotate(5deg); }
+  60% { transform: rotate(-4deg); } 80% { transform: rotate(3deg); }
+}
+@keyframes spin { from { transform: perspective(900px) rotateY(0); } to { transform: perspective(900px) rotateY(360deg); } }
+@keyframes yawn {
+  35%, 60% { transform: scale(.97, 1.07) rotate(-2deg); }
+  80% { transform: scale(1.02, .98); }
+}
+
+/* Effects: sparkles on dressing, confetti for surprise, bubbles for bath. */
+.fx { position: absolute; display: block; translate: -50% -50%; }
+.sparkle {
+  width: 6%; aspect-ratio: 1; background: var(--c);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: sparkle .5s ease-out var(--delay) both;
+}
+@keyframes sparkle {
+  from { transform: rotate(var(--a)) translateY(0) scale(.2); opacity: 1; }
+  70% { opacity: 1; }
+  to { transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(1); opacity: 0; }
+}
+.confetti {
+  width: 3%; height: 1.8%; border-radius: 3px; background: var(--c); box-shadow: 0 0 0 2px var(--ink);
+  animation: confetti .6s cubic-bezier(.2, .7, .4, 1) both;
+}
+@keyframes confetti {
+  from { transform: translate(0, 0) rotate(0); opacity: 1; }
+  75% { opacity: 1; }
+  to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+}
+.bubble {
+  width: var(--s); aspect-ratio: 1; border-radius: 50%; border: .5vmin solid #ffffffd9;
+  background: radial-gradient(circle at 34% 30%, #fff 0 16%, #e6f6ffb3 22%, #9fd8f540 72%);
+  animation: bubble .6s ease-out var(--delay) both;
+}
+@keyframes bubble {
+  from { transform: translateY(0) scale(.4); opacity: 0; }
+  20%, 75% { opacity: 1; }
+  to { transform: translateY(var(--y)) scale(1.1); opacity: 0; }
+}
+#stage.splash::after {
+  content: ''; position: absolute; inset: -40px; pointer-events: none; border-radius: 40px;
+  background: radial-gradient(ellipse at 50% 80%, #9fd8f588, transparent 70%);
+  animation: fadeout .6s ease-out forwards;
+}
+@keyframes fadeout { from { opacity: 1; } to { opacity: 0; } }
+@keyframes fadein { from { opacity: 0; } }
+
+/* ---------- Buttons: felt patches with a running stitch ---------- */
+#strip, #bar { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+#strip { min-height: calc(var(--tap) + 6px); } /* reserved so the teddy doesn't jump when a strip opens */
+#strip button, #bar button {
+  position: relative; width: var(--tap); height: var(--tap); padding: 14px;
+  display: grid; place-items: center; color: inherit; cursor: pointer;
+  border: 4px solid var(--ink); border-radius: 30px; box-shadow: 0 6px 0 var(--ink);
+  background: var(--grain), var(--felt);
+  transition: translate .1s, box-shadow .1s;
+}
+#strip button::after, #bar button::after {
+  content: ''; position: absolute; inset: 6px; border: 2px dashed var(--stitch); border-radius: 22px; pointer-events: none;
+}
+#strip button:active, #bar button:active { translate: 0 4px; box-shadow: 0 2px 0 var(--ink); }
+#strip button svg, #bar button svg { width: 100%; height: 100%; overflow: visible; }
+#strip button { animation: tile .3s cubic-bezier(.3, 1.5, .5, 1) backwards; animation-delay: calc(var(--i) * 40ms); }
+@keyframes tile { from { scale: .5; opacity: 0; } }
+
+#bar button.open, #strip button.on { background: var(--grain), var(--sun); }
+#bar [data-act="surprise"], #bar [data-act="bath"] { border-radius: 50%; }
+#bar [data-act="surprise"]::after, #bar [data-act="bath"]::after { border-radius: 50%; }
+#bar [data-act="surprise"] { margin-left: var(--gap); background: var(--grain), #ffd9de; }
+#bar [data-act="bath"] { background: var(--grain), #d4efff; }
+button:focus-visible { outline: 4px solid #2f6fd6; outline-offset: 5px; }
+
+/* Tooltips: a little stitched felt label. Mouse hover only, so they never appear on the tablet or after a tap. */
+@media (hover: hover) and (pointer: fine) {
+  #strip button::before, #bar button::before {
+    content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 16px); z-index: 1;
+    padding: 7px 16px 8px; white-space: nowrap; pointer-events: none;
+    font: 700 17px/1.2 var(--round); color: var(--ink);
+    background: var(--grain), var(--felt); border: 3px solid var(--ink); border-radius: 14px;
+    box-shadow: 0 4px 0 var(--ink); outline: 2px dashed var(--stitch); outline-offset: -7px;
+    opacity: 0; translate: -50% 6px; transition: opacity .15s, translate .15s;
+  }
+  #strip button:hover, #bar button:hover { z-index: 2; }
+  #strip button:hover::before, #bar button:hover::before { opacity: 1; translate: -50% 0; transition-delay: .3s; }
+}
+
+/* ---------- Bedtime ---------- */
+.asleep #scene { background-color: #313d6b; }
+.asleep .floor { background-color: #232b52; border-color: #1c2346; }
+.asleep .bunting { opacity: .3; }
+.asleep .window .pane { fill: #27336b; }
+.asleep .window .day { opacity: 0; }
+.asleep .window .night { opacity: 1; }
+.asleep #teddy { filter: brightness(.85) saturate(.9); }
+.asleep #bear { animation: breathe 5.5s ease-in-out infinite; }
+.asleep #bar, .asleep #strip { opacity: 0; pointer-events: none; transition: opacity 2s; }
+
+/* ---------- Hidden parent area: hold 3s ---------- */
+#corner { position: fixed; top: 0; left: 0; width: 96px; height: 96px; z-index: 10; }
+#parent {
+  border: 4px solid var(--ink); border-radius: 24px; padding: 24px 32px; max-width: 30em;
+  background: var(--felt); color: var(--ink); font-size: 20px; line-height: 1.4;
+  user-select: text; -webkit-user-select: text; box-shadow: 0 8px 0 var(--ink);
+}
+#parent::backdrop { background: #4a2a1a66; }
+#parent h2 { margin: 0 0 8px; font-size: 26px; }
+#parent label { display: block; margin: 18px 0; }
+#parent input { font: inherit; display: block; margin-top: 6px; accent-color: #e8505b; }
+#parent input[type="number"] { width: 6em; padding: 6px 10px; border: 3px solid var(--ink); border-radius: 12px; }
+#parent input[type="range"] { width: 100%; }
+#parent button {
+  font: inherit; padding: 10px 18px; margin: 4px 8px 0 0; cursor: pointer; color: var(--ink);
+  border: 3px solid var(--ink); border-radius: 14px; background: var(--sun); box-shadow: 0 4px 0 var(--ink);
+}
+#parent button:last-child { background: #fff; }
+
+/* ---------- Reduced motion: simple fades only ---------- */
+@media (prefers-reduced-motion: reduce) {
+  #bear, #bear *, #strip button { animation: none !important; }
+  #bear .layer.pop { animation: fadein .3s ease-out !important; }
+  #bear .layer.unpop { animation: fadeout .22s ease-in forwards !important; }
+  #strip button::before, #bar button::before { translate: -50% 0 !important; }
+  .fx { display: none; }
+  #stage.splash::after { animation: fadeout .6s ease-out forwards !important; }
+}

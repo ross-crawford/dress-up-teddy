@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#8fc9b9">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>Dress-Up Teddy</title>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <!-- The shared felt-grain filters (#felt, #felt-body) are added by app.js from art.js. -->
+  <div id="scene" aria-hidden="true">
+    <div class="bunting"></div>
+    <svg class="window" viewBox="0 0 120 134"><g filter="url(#felt)">
+      <rect x="10" y="8" width="100" height="110" rx="14" fill="#c9844a" stroke="#4a2a1a" stroke-width="4"/>
+      <rect class="pane" x="20" y="18" width="80" height="90" rx="8"/>
+      <g class="day">
+        <circle cx="80" cy="36" r="9" fill="#ffd36e" stroke="#4a2a1a" stroke-width="3"/>
+        <path d="M30 78 q0 -11 11 -11 q4 -9 15 -7 q11 1 12 11 q9 0 9 8 q0 7 -8 7 h-31 q-8 0 -8 -8z" fill="#fff" stroke="#4a2a1a" stroke-width="3" stroke-linejoin="round"/>
+      </g>
+      <g class="night">
+        <circle cx="78" cy="40" r="13" fill="#fff3b0" stroke="#4a2a1a" stroke-width="3"/>
+        <circle cx="85" cy="35" r="11" fill="#27336b"/>
+        <circle cx="34" cy="34" r="2" fill="#fff3b0"/><circle cx="48" cy="84" r="2.4" fill="#fff3b0"/>
+        <circle cx="32" cy="96" r="1.8" fill="#fff3b0"/><circle cx="82" cy="92" r="2" fill="#fff3b0"/>
+      </g>
+      <path d="M60 18 V108 M20 63 H100" stroke="#4a2a1a" stroke-width="10"/>
+      <path d="M60 18 V108 M20 63 H100" stroke="#c9844a" stroke-width="5"/>
+      <rect x="4" y="112" width="112" height="13" rx="5" fill="#a8693a" stroke="#4a2a1a" stroke-width="4"/>
+    </g></svg>
+    <div class="floor"></div>
+  </div>
+
+  <main id="stage">
+    <div id="teddy" data-act="teddy" data-face="happy" role="button" aria-label="teddy">
+      <!-- rug, teddy body and clothing layers are added by app.js -->
+    </div>
+  </main>
+  <div id="strip"></div>
+  <nav id="bar">
+    <!-- category buttons are added by app.js from BAR -->
+    <button data-act="surprise" aria-label="Surprise outfit" data-tip="Surprise outfit">
+      <svg viewBox="0 0 60 60" aria-hidden="true"><g filter="url(#felt)" stroke="#4a2a1a" stroke-width="3" stroke-linejoin="round">
+        <path d="M30 18 Q17 3 14 12 Q13 21 30 18 Z M30 18 Q43 3 46 12 Q47 21 30 18 Z" fill="#ffd36e"/>
+        <rect x="10" y="26" width="40" height="28" rx="3" fill="#e8505b"/>
+        <rect x="7" y="18" width="46" height="10" rx="3" fill="#f27982"/>
+        <rect x="26.5" y="18" width="7" height="36" fill="#ffd36e"/>
+      </g></svg>
+    </button>
+    <button data-act="bath" aria-label="Bath time" data-tip="Bath time">
+      <svg viewBox="0 0 60 60" aria-hidden="true"><g filter="url(#felt)" stroke="#4a2a1a" stroke-width="3" stroke-linejoin="round">
+        <circle cx="18" cy="24" r="7" fill="#d4efff"/><circle cx="31" cy="19" r="9" fill="#d4efff"/><circle cx="43" cy="25" r="6.5" fill="#d4efff"/>
+        <path d="M6 31 H54 V36 Q54 50 40 50 H20 Q6 50 6 36 Z" fill="#fff"/>
+        <path d="M14 50 L11 56 M46 50 L49 56" stroke-linecap="round"/>
+        <path d="M4 31 H56" stroke-linecap="round"/>
+      </g></svg>
+    </button>
+  </nav>
+  <div id="corner" aria-hidden="true"></div>
+  <dialog id="parent">
+    <form method="dialog">
+      <h2>Grown-up settings</h2>
+      <label>Play time before bedtime (minutes) <input id="minutes" type="number" min="1" max="120"></label>
+      <label>Volume <input id="volume" type="range" min="0" max="1" step="0.05"></label>
+      <p><button type="button" id="reset">Wake teddy and start again</button> <button>Close</button></p>
+    </form>
+  </dialog>
+</body>
+</html>

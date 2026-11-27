@@ -1,0 +1,11 @@
+{
+  "name": "dress-up-teddy",
+  "private": true,
+  "scripts": {
+    "start": "node tests/server.js",
+    "test": "playwright test -c tests"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}
