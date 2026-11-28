@@ -2,17 +2,19 @@
 // The first game in each topic is the basic one; the rest build on it.
 import { ANIMALS, Blob, Felt, ICONS, SHAPES, Shape, THINGS } from '@/components/felt';
 import { TeddyBody } from '@/components/Guide';
-import { ALL_ANIMALS, Bowl, Brush, Bucket, FOODS, HOMES, OBJECTS } from '@/components/art';
+import { FeelingFace } from '@/components/faces';
+import { ALL_ANIMALS, Bowl, Brush, Bucket, FOODS, HOMES, OBJECTS, SCENES } from '@/components/art';
 
 export const APP_NAME = 'Robyn’s Games';
 
 // page: the topic's felt page colour.
 export const CATEGORIES = [
-  { id: 'fun', name: 'Fun', icon: ICONS.balloon, page: '#f6a5c0' },
-  { id: 'numbers', name: 'Numbers', icon: ICONS.numbers, page: '#ffd36e' },
-  { id: 'colours', name: 'Colours', icon: ICONS.palette, page: '#c3b1e1' },
-  { id: 'shapes', name: 'Shapes', icon: ICONS.shapes, page: '#9ccbf0' },
-  { id: 'animals', name: 'Animals', icon: ANIMALS.cow, page: '#a8d98f' },
+  { id: 'fun', name: 'Fun', icon: <Felt>{ICONS.balloon}</Felt>, page: '#f6a5c0' },
+  { id: 'numbers', name: 'Numbers', icon: <Felt>{ICONS.numbers}</Felt>, page: '#ffd36e' },
+  { id: 'colours', name: 'Colours', icon: <Felt>{ICONS.palette}</Felt>, page: '#c3b1e1' },
+  { id: 'shapes', name: 'Shapes', icon: <Felt>{ICONS.shapes}</Felt>, page: '#9ccbf0' },
+  { id: 'animals', name: 'Animals', icon: <Felt>{ANIMALS.cow}</Felt>, page: '#a8d98f' },
+  { id: 'emotions', name: 'Feelings', icon: <FeelingFace feel="happy" tone="#e8b48a" />, page: '#ffc49b' },
 ];
 
 type Game = { name: string; category: string; href: string; art: React.ReactNode };
@@ -52,6 +54,12 @@ export const GAMES: Game[] = [
   g('animals', 'shadows', 'Animal shadows', <span className="shadow"><Felt>{ALL_ANIMALS.cat}</Felt></span>),
   g('animals', 'dinner', 'Dinner time', <Felt>{FOODS.bone}</Felt>),
   g('animals', 'homes', 'Animal homes', <Felt>{HOMES.barn}</Felt>),
+
+  g('emotions', 'feelings', 'Meet the feelings', <FeelingFace feel="happy" />),
+  g('emotions', 'find-feeling', 'Find the feeling', <FeelingFace feel="surprised" tone="#c98d5e" />),
+  g('emotions', 'teddy-feels', 'How does teddy feel?', <Felt>{SCENES.storm}</Felt>),
+  g('emotions', 'make-a-face', 'Make a face', <FeelingFace feel="sad" tone="#f5d6b8" />),
+  g('emotions', 'breathe', 'Breathe with teddy', <Felt>{ICONS.balloon}</Felt>),
 ];
 
 export const pageColour = (category: string) => CATEGORIES.find(c => c.id === category)!.page;

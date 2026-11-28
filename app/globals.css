@@ -221,6 +221,15 @@ button:focus-visible, a:focus-visible { outline: 5px solid var(--ink); outline-o
 .part.next { stroke-width: 6.5; opacity: 1; stroke: var(--red); animation: march 1s linear infinite; }
 .part.placed { stroke-dasharray: none; stroke-width: 4.5; opacity: 1; }
 
+/* Feelings */
+.big-face { width: clamp(150px, 30vmin, 260px); aspect-ratio: 1; }
+.balloon { width: clamp(180px, 42vmin, 340px); aspect-ratio: 1; padding: 0; border: 0; background: none; touch-action: none; -webkit-touch-callout: none; }
+.balloon .art { scale: calc(.55 + var(--fill, 0) * .65); transform-origin: 50% 85%; pointer-events: none; }
+.breaths { display: flex; gap: 14px; }
+.breaths span { width: 30px; height: 30px; border-radius: 50%; border: 3px dashed var(--ink); }
+.breaths .on { background: var(--red); border-style: solid; }
+.breathe-word { margin: 0; font-size: clamp(1.5rem, 5vmin, 2.4rem); font-weight: 800; }
+
 /* Portrait (phones, upright tablets): width is the scarce side, so size by it and let rows stack. */
 @media (max-aspect-ratio: 1/1) {
   .card { width: min(calc(50% - 8px), 25vh, 230px); }

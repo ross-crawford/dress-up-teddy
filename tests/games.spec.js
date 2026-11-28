@@ -239,3 +239,56 @@ test('animal games: who said, shadows, dinner, homes', async ({ page }) => {
   await expect.poll(last).toBe('Whose shadow is this?');
   await expect(page.locator('.hint .shadow')).toBeVisible();
 });
+
+test('feelings: meet, find, how does teddy feel, make a face', async ({ page }) => {
+  const last = await captureSpeech(page);
+  await login(page);
+
+  await page.goto('/games/feelings');
+  await page.getByRole('button', { name: 'sad', exact: true }).click();
+  expect(await last()).toMatch(/^Sad\. When I’m sad/);
+
+  await page.goto('/games/find-feeling');
+  await expect.poll(last).toMatch(/^Find the (\w+) face$/);
+  const want = (await last()).match(/^Find the (\w+) face$/)[1];
+  await page.getByRole('button', { name: want, exact: true }).click();
+  expect(await last()).toBe(`Yes! That face is ${want}.`);
+
+  const STORY = { 'ice cream': 'sad', present: 'happy', thunderstorm: 'scared', tower: 'angry', balloon: 'surprised', bedtime: 'sleepy' };
+  await page.goto('/games/teddy-feels');
+  await expect.poll(last).toContain('How does teddy feel?');
+  const story = await last();
+  const feel = Object.entries(STORY).find(([k]) => story.includes(k))[1];
+  await page.getByRole('button', { name: feel, exact: true }).click();
+  expect(await last()).toMatch(new RegExp(`^Yes, teddy feels ${feel}`));
+
+  const PARTS = { happy: ['gentle eyebrows', 'smiley mouth'], sad: ['worried eyebrows', 'sad mouth'], angry: ['cross eyebrows', 'cross mouth'], surprised: ['raised eyebrows', 'oh mouth'] };
+  await page.goto('/games/make-a-face');
+  await expect.poll(last).toMatch(/^Let's make an? (\w+) face!/);
+  const target = (await last()).match(/^Let's make an? (\w+) face!/)[1];
+  const wrongBrows = (await page.locator('.choices button').evaluateAll(bs => bs.map(b => b.getAttribute('aria-label')))).find(n => n !== PARTS[target][0]);
+  await page.getByRole('button', { name: wrongBrows }).click();
+  expect(await last()).toMatch(/^Hmm, not that one/);
+  await page.getByRole('button', { name: PARTS[target][0] }).click();
+  expect(await last()).toBe('Now pick the mouth.');
+  await page.getByRole('button', { name: PARTS[target][1] }).click();
+  expect(await last()).toMatch(new RegExp(`^That's an? ${target} face!$`));
+});
+
+test('breathe: a short hold asks for more, a full hold counts a breath', async ({ page }) => {
+  const last = await captureSpeech(page);
+  await login(page);
+  await page.goto('/games/breathe');
+  const balloon = page.getByRole('button', { name: 'Balloon: hold to breathe in' });
+  await balloon.hover();
+  await page.mouse.down();
+  expect(await last()).toBe('Breathe in… slowly…');
+  await page.mouse.up();
+  expect(await last()).toContain('Keep holding');
+  await page.waitForTimeout(400);
+  await page.mouse.down();
+  await page.waitForTimeout(3600);
+  await page.mouse.up();
+  expect(await last()).toBe('And breathe out… slowly…');
+  await expect(page.getByLabel('1 of 3 breaths')).toBeVisible();
+});

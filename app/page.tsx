@@ -2,7 +2,6 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { APP_NAME, CATEGORIES, GAMES } from '@/lib/games';
-import { Felt } from '@/components/felt';
 import { buntingTile } from '@/public/games/teddy/art.js';
 
 const bunting = `url("data:image/svg+xml,${encodeURIComponent(buntingTile())}")`;
@@ -22,7 +21,7 @@ export default function Hub() {
             {CATEGORIES.map(c => (
               <button key={c.id} aria-label={c.name} aria-pressed={tab === c.id} onClick={() => setTab(c.id)}
                 style={{ '--page': c.page } as React.CSSProperties}>
-                <Felt>{c.icon}</Felt>
+                {c.icon}
               </button>
             ))}
           </nav>
