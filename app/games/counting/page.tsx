@@ -1,26 +1,27 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { bounce, say } from '@/lib/fx';
+import { Felt, THINGS } from '@/components/felt';
+import { Guide, useGuide } from '@/components/Guide';
+import GamePage from '@/components/GamePage';
 
-const THINGS = [
-  { icon: '🍎', many: 'apples' }, { icon: '🦆', many: 'ducks' }, { icon: '⭐', many: 'stars' },
-  { icon: '🚗', many: 'cars' }, { icon: '🍌', many: 'bananas' }, { icon: '🐟', many: 'fish' },
-];
+const PLURAL: Record<string, string> = { apple: 'apples', duck: 'ducks', star: 'stars', car: 'cars', banana: 'bananas', fish: 'fish' };
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 
-// Tap each thing once; each tap says the next number. After the last: "3 apples!", then a new round.
+// Tap each thing once; each tap sews a number badge onto it and says the number.
+// After the last: "3! 3 apples!", then a new round.
 export default function Counting() {
-  const [round, setRound] = useState<{ n: number; thing: (typeof THINGS)[number] } | null>(null);
+  const [round, setRound] = useState<{ n: number; thing: string } | null>(null);
   const [tapped, setTapped] = useState<number[]>([]);
+  const guide = useGuide();
 
   const next = (lastN = 0) => {
-    const ns = [1, 2, 3, 4, 5].filter(n => n !== lastN);
-    setRound({ n: pick(ns), thing: pick(THINGS) });
+    setRound({ n: pick([1, 2, 3, 4, 5].filter(n => n !== lastN)), thing: pick(Object.keys(THINGS)) });
     setTapped([]);
   };
   useEffect(() => next(), []);
 
-  if (!round) return null;
+  const total = () => round && `${round.n}! ${round.n} ${round.n === 1 ? round.thing : PLURAL[round.thing]}!`;
 
   function tap(i: number, el: HTMLElement) {
     if (!round || tapped.includes(i)) return;
@@ -28,19 +29,28 @@ export default function Counting() {
     setTapped([...tapped, i]);
     bounce(el);
     if (count < round.n) return say(String(count));
-    say(`${count}! ${count} ${count === 1 ? round.thing.many.replace(/s$/, '') : round.thing.many}!`);
+    guide.react('yay');
+    say(total()!);
     setTimeout(() => next(round.n), 2500);
   }
 
   return (
-    <main className="game">
+    <GamePage category="numbers" guide={<Guide {...guide} onTap={() => say(tapped.length ? String(tapped.length) : "Let's count!")} />}>
       <div className="count" aria-live="polite">{tapped.length || ''}</div>
-      <div className="choices">
-        {Array.from({ length: round.n }, (_, i) => (
-          <button key={`${round.thing.icon}${round.n}-${i}`} aria-label={round.thing.many} className={tapped.includes(i) ? 'done' : ''}
-            onClick={e => tap(i, e.currentTarget)}>{round.thing.icon}</button>
-        ))}
-      </div>
-    </main>
+      {round && (
+        <div className="choices">
+          {Array.from({ length: round.n }, (_, i) => {
+            const at = tapped.indexOf(i);
+            return (
+              <button key={`${round.thing}${round.n}-${i}`} aria-label={PLURAL[round.thing]} className={`patch${at >= 0 ? ' done' : ''}`}
+                onClick={e => tap(i, e.currentTarget)}>
+                <Felt>{THINGS[round.thing]}</Felt>
+                {at >= 0 && <span className="badge">{at + 1}</span>}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </GamePage>
   );
 }

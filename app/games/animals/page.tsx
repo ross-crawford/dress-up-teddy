@@ -1,23 +1,27 @@
 'use client';
 import { bounce, say } from '@/lib/fx';
+import { ANIMALS, Felt } from '@/components/felt';
+import { Guide, useGuide } from '@/components/Guide';
+import GamePage from '@/components/GamePage';
 
-const ANIMALS = [
-  { icon: '🐮', name: 'cow', sound: 'Moo' }, { icon: '🐷', name: 'pig', sound: 'Oink oink' },
-  { icon: '🐶', name: 'dog', sound: 'Woof woof' }, { icon: '🐱', name: 'cat', sound: 'Meow' },
-  { icon: '🦆', name: 'duck', sound: 'Quack quack' }, { icon: '🐑', name: 'sheep', sound: 'Baa' },
-];
+const SOUNDS: Record<string, string> = { cow: 'Moo', pig: 'Oink oink', dog: 'Woof woof', cat: 'Meow', duck: 'Quack quack', sheep: 'Baa' };
 
-// Free play: tap an animal to hear "Moo! The cow says moo."
+// Free play: tap an animal to hear "Moo! The cow says moo." Teddy giggles along.
 export default function Animals() {
+  const guide = useGuide();
   return (
-    <main className="game">
+    <GamePage category="animals" guide={<Guide {...guide} onTap={() => { guide.react('yay'); say('Tap an animal!'); }} />}>
       <div className="choices grid">
-        {ANIMALS.map(a => (
-          <button key={a.name} aria-label={a.name} onClick={e => { bounce(e.currentTarget); say(`${a.sound}! The ${a.name} says ${a.sound.toLowerCase()}.`); }}>
-            {a.icon}
+        {Object.entries(SOUNDS).map(([name, sound]) => (
+          <button key={name} className="patch" aria-label={name} onClick={e => {
+            bounce(e.currentTarget);
+            guide.react('yay');
+            say(`${sound}! The ${name} says ${sound.toLowerCase()}.`);
+          }}>
+            <Felt>{ANIMALS[name]}</Felt>
           </button>
         ))}
       </div>
-    </main>
+    </GamePage>
   );
 }
