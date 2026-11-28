@@ -3,7 +3,7 @@
 import { ANIMALS, Blob, Felt, ICONS, SHAPES, Shape, THINGS } from '@/components/felt';
 import { TeddyBody } from '@/components/Guide';
 import { FeelingFace } from '@/components/faces';
-import { ALL_ANIMALS, Bowl, Brush, Bucket, FOODS, HOMES, OBJECTS, SCENES } from '@/components/art';
+import { ALL_ANIMALS, Bowl, Brush, BubbleArt, Bucket, FOODS, HIDES, HOMES, OBJECTS, PuzzlePiece, SCENES, Xylophone } from '@/components/art';
 
 export const APP_NAME = 'Robyn’s Games';
 
@@ -23,6 +23,10 @@ const g = (category: string, slug: string, name: string, art: React.ReactNode): 
 
 export const GAMES: Game[] = [
   g('fun', 'teddy', 'Dress-up teddy', <TeddyBody />),
+  g('fun', 'bubbles', 'Bubble pop', <Felt><BubbleArt /><g transform="translate(26 26) scale(.48)">{THINGS.fish}</g></Felt>),
+  g('fun', 'hide-seek', 'Hide and seek', <Felt><g transform="translate(14 0) scale(.6)">{ANIMALS.dog}</g>{HIDES.bush}</Felt>),
+  g('fun', 'music', 'Copy the tune', <Felt><Xylophone /></Felt>),
+  g('fun', 'jigsaw', 'Jigsaw', <Felt><PuzzlePiece /></Felt>),
 
   g('numbers', 'counting', 'Counting', <Felt>{THINGS.apple}</Felt>),
   g('numbers', 'how-many', 'How many?', <Felt>{ICONS.numbers}</Felt>),

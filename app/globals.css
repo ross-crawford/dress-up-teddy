@@ -230,6 +230,57 @@ button:focus-visible, a:focus-visible { outline: 5px solid var(--ink); outline-o
 .breaths .on { background: var(--red); border-style: solid; }
 .breathe-word { margin: 0; font-size: clamp(1.5rem, 5vmin, 2.4rem); font-weight: 800; }
 
+/* Bubble pop */
+.bubble-field { position: relative; align-self: stretch; flex: 1; min-height: 300px; overflow: hidden; border-radius: 20px; }
+.bubble { position: absolute; top: 100%; translate: -50% 0; aspect-ratio: 1; padding: 0; border: 0; background: none; animation: rise linear forwards; }
+.bubble > .art { animation: sway 2.2s ease-in-out infinite alternate; }
+.in-bubble { position: absolute; inset: 24%; pointer-events: none; }
+.burst {
+  position: absolute; width: 96px; height: 96px; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  border: 6px dashed #fff; animation: burst .45s ease-out forwards;
+}
+
+/* Copy the tune: a felt xylophone */
+.xylophone { display: flex; align-items: center; gap: clamp(8px, 2vmin, 18px); height: clamp(220px, 46vmin, 380px); }
+.bar {
+  position: relative; width: clamp(50px, 11vmin, 96px); height: var(--h); padding: 0;
+  background: var(--grain), var(--bar); border: 4px solid var(--ink); border-radius: 16px; box-shadow: var(--lift);
+  transition: translate .08s, filter .08s;
+}
+.bar::before, .bar::after {
+  content: ""; position: absolute; left: 50%; width: 14px; height: 14px; translate: -50%; border-radius: 50%;
+  background: var(--felt); border: 3px solid var(--ink);
+}
+.bar::before { top: 9%; }
+.bar::after { bottom: 9%; }
+.bar.lit { filter: brightness(1.2); translate: 0 -10px; box-shadow: 0 0 0 6px var(--felt), var(--lift); }
+.bar:active { translate: 0 4px; }
+
+/* Hide and seek */
+.hiding { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: clamp(14px, 3.5vmin, 40px); }
+.spot { position: relative; width: clamp(130px, 28vmin, 240px); aspect-ratio: 1; padding: 0; border: 0; background: none; }
+.seeker { position: absolute; inset: 20% 16% 6%; }
+.hider { position: absolute; inset: 0; z-index: 1; transition: translate .5s cubic-bezier(.3, 1.4, .6, 1), rotate .5s; }
+.spot.open .hider { translate: 58% 10%; rotate: 16deg; }
+
+/* Jigsaw */
+.jigsaw { --board: clamp(220px, 46vmin, 400px); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(16px, 4vmin, 48px); }
+.board {
+  display: grid; grid-template-columns: 1fr 1fr; width: var(--board); aspect-ratio: 1; overflow: hidden;
+  background: var(--grain), var(--felt); border: 4px solid var(--ink); border-radius: 12px; box-shadow: var(--lift);
+}
+.slot-q { display: grid; padding: 0; border: 1.5px dashed rgb(74 42 26 / .35); background: none; }
+/* Each quarter is a viewBox crop of the whole picture, so it must clip (art normally overflows). */
+.slot-q .art, .piece.quarter .art { overflow: hidden; }
+.slot-q .art { opacity: .2; filter: grayscale(1); transition: opacity .2s; }
+.slot-q.placed .art { opacity: 1; filter: none; }
+.slot-q.ready:not(.placed) { background: rgb(255 255 255 / .4); }
+.pieces { display: grid; grid-template-columns: repeat(2, auto); align-content: center; min-width: calc(var(--board) * .9); min-height: calc(var(--board) * .9); }
+.piece.quarter {
+  width: calc(var(--board) / 2 - 14px); padding: 0;
+  background: var(--grain), var(--felt); border: 3px solid var(--ink); border-radius: 8px; box-shadow: var(--lift);
+}
+
 /* Portrait (phones, upright tablets): width is the scarce side, so size by it and let rows stack. */
 @media (max-aspect-ratio: 1/1) {
   .card { width: min(calc(50% - 8px), 25vh, 230px); }
@@ -297,9 +348,14 @@ button:focus-visible, a:focus-visible { outline: 5px solid var(--ink); outline-o
 @keyframes fly { 15% { opacity: 1; } 70% { opacity: 1; } to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(160deg) scale(1.2); } }
 @keyframes nudge { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-7%) rotate(-3deg); } 90% { transform: none; } }
 @keyframes march { to { stroke-dashoffset: -26; } }
+@keyframes rise { from { top: 100%; } to { top: -40%; } }
+@keyframes sway { from { translate: -6px 0; } to { translate: 6px 0; } }
+@keyframes burst { from { scale: .4; opacity: 1; } to { scale: 1.6; opacity: 0; } }
 @keyframes pop { from { scale: .2; } 60% { scale: 1.15; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; }
   .sparks { display: none; }
+  /* Rising bubbles are the game itself: keep them, just slower and without the sway. */
+  .bubble-field .bubble { animation: rise 16s linear forwards !important; }
 }

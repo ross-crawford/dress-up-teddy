@@ -9,7 +9,7 @@ test('every game in the hub opens without errors', async ({ page }) => {
   for (const tab of await page.locator('.tabs button').all()) {
     await tab.click();
     const cards = page.locator('.page a.card');
-    expect(await cards.count(), await tab.getAttribute('aria-label')).toBeGreaterThan(0);
+    expect(await cards.count(), await tab.getAttribute('aria-label')).toBe(5);
     hrefs.push(...await cards.evaluateAll(as => as.map(a => a.getAttribute('href'))));
   }
   for (const href of hrefs) {
@@ -291,4 +291,71 @@ test('breathe: a short hold asks for more, a full hold counts a breath', async (
   await page.mouse.up();
   expect(await last()).toBe('And breathe out… slowly…');
   await expect(page.getByLabel('1 of 3 breaths')).toBeVisible();
+});
+
+test('bubbles pop on a touch', async ({ page }) => {
+  const last = await captureSpeech(page);
+  await login(page);
+  await page.goto('/games/bubbles');
+  const bubble = page.locator('.bubble').first();
+  await expect(bubble).toBeAttached();
+  const before = await page.locator('.bubble').count();
+  await bubble.dispatchEvent('pointerdown'); // bubbles never stop moving, so skip Playwright's "wait until still"
+  await expect.poll(() => page.locator('.burst').count()).toBeGreaterThan(0);
+  expect(await page.locator('.bubble').count()).toBeLessThanOrEqual(before);
+  expect(await last()).toBeTruthy();
+});
+
+test('copy the tune: wrong note replays, right notes win', async ({ page }) => {
+  const last = await captureSpeech(page);
+  await page.addInitScript(() => {
+    // Record which bars light up, to learn teddy's tune.
+    window.tune = [];
+    new MutationObserver(ms => ms.forEach(m => {
+      if (m.target.classList?.contains('lit')) window.tune.push(m.target.getAttribute('aria-label'));
+    })).observe(document, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  });
+  await login(page);
+  await page.goto('/games/music');
+  await expect.poll(last, { timeout: 8000 }).toBe('Your turn!');
+  const tune = await page.evaluate(() => window.tune);
+  expect(tune).toHaveLength(2);
+  const wrong = ['red note', 'orange note', 'yellow note', 'green note', 'blue note'].find(n => n !== tune[0]);
+  await page.getByRole('button', { name: wrong }).dispatchEvent('pointerdown');
+  expect(await last()).toBe('Oops! Listen again.');
+  await expect.poll(last, { timeout: 8000 }).toBe('Your turn!');
+  for (const n of tune) await page.getByRole('button', { name: n }).dispatchEvent('pointerdown');
+  await expect.poll(last, { timeout: 3000 }).toBe('You did it! Lovely music!');
+});
+
+test('hide and seek: keep looking until puppy is found', async ({ page }) => {
+  const last = await captureSpeech(page);
+  await login(page);
+  await page.goto('/games/hide-seek');
+  const spots = page.locator('.spot');
+  await expect(spots).toHaveCount(3);
+  for (let i = 0; i < 3; i++) {
+    await spots.nth(i).click();
+    if ((await last()).startsWith('Peekaboo')) break;
+    expect(await last()).toMatch(/^Not behind the/);
+  }
+  expect(await last()).toBe('Peekaboo! You found puppy!');
+});
+
+test('jigsaw: pieces only fit their own spot', async ({ page }) => {
+  const last = await captureSpeech(page);
+  await login(page);
+  await page.goto('/games/jigsaw');
+  const pieces = page.locator('.pieces .piece');
+  await expect(pieces).toHaveCount(4);
+  const first = (await pieces.first().getAttribute('aria-label')).replace(' piece', '');
+  const other = ['top left', 'top right', 'bottom left', 'bottom right'].find(c => c !== first);
+  await pieces.first().dragTo(page.getByRole('button', { name: `${other} spot` }));
+  expect(await last()).toBe('Not there. Look at the picture.');
+  for (let i = 0; i < 4; i++) {
+    const c = (await pieces.first().getAttribute('aria-label')).replace(' piece', '');
+    await pieces.first().dragTo(page.getByRole('button', { name: `${c} spot` }));
+    await expect(pieces).toHaveCount(3 - i);
+  }
+  expect(await last()).toMatch(/^You made an? \w+!$/);
 });

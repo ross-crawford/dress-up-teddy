@@ -281,3 +281,22 @@ export const NewPage = () => <>
 
 /** Every animal face we can draw, by name. */
 export const ALL_ANIMALS: Record<string, ReactNode> = { ...ANIMALS, ...MORE_ANIMALS };
+
+// ---- fun ----
+export const BubbleArt = () => <>
+  <circle cx="50" cy="50" r="44" fill="#d4efff" fillOpacity=".45" {...o(3.5)} />
+  <path d="M24 38 Q28 24 42 20" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
+  <circle cx="70" cy="72" r="4" fill="#fff" opacity=".8" />
+</>;
+export const NOTE_COLOURS = ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5'];
+export const Xylophone = () => <>
+  <path d="M10 30 L90 40 M10 74 L90 64" {...o(5)} />
+  {NOTE_COLOURS.map((c, i) => (
+    <rect key={c} x={14 + i * 15} y={20 + i * 3} width="12" height={64 - i * 6} rx="3" fill={c} {...o(3.5)} />
+  ))}
+  <path d="M62 92 L84 70" {...o(4)} /><circle cx="86" cy="68" r="6" fill="#f2b880" {...o(3)} />
+</>;
+export const PuzzlePiece = () => <>
+  <path d="M14 26 H38 Q34 12 46 12 Q58 12 54 26 H78 V48 Q90 44 90 56 Q90 68 78 64 V86 H14 Z" fill="#f48fb1" {...o()} />
+  <path d="M22 34 H70 V78 H22Z" {...s('#00000040', 2)} />
+</>;
