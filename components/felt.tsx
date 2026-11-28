@@ -63,6 +63,9 @@ export const THINGS: Record<string, ReactNode> = {
   </>,
 };
 
+export const PLURAL: Record<string, string> = { apple: 'apples', duck: 'ducks', star: 'stars', car: 'cars', banana: 'bananas', fish: 'fish' };
+export const counted = (n: number, thing: string) => `${n} ${n === 1 ? thing : PLURAL[thing]}`;
+
 // ---- animal faces ----
 const WOOL: [number, number, number][] = [[30, 34, 14], [50, 26, 15], [70, 34, 14], [79, 54, 13], [21, 54, 13], [32, 72, 13], [68, 72, 13], [50, 78, 13]];
 export const ANIMALS: Record<string, ReactNode> = {
@@ -166,6 +169,19 @@ export const ICONS: Record<string, ReactNode> = {
   shapes: <>
     <path d="M60 10 L92 66 H28Z" fill="#ffd36e" {...o()} />
     <circle cx="32" cy="64" r="22" fill="#5aa0e6" {...o()} />
+  </>,
+  rocket: <>
+    <path d="M38 70 Q30 92 50 98 Q70 92 62 70Z" fill="#ffd36e" {...o(3.5)} />
+    <path d="M44 70 Q40 86 50 90 Q60 86 56 70Z" fill="#fb8c00" />
+    <path d="M34 50 L18 74 L36 70Z M66 50 L82 74 L64 70Z" fill="#e8505b" {...o()} />
+    <path d="M50 4 C66 16 70 40 66 72 H34 C30 40 34 16 50 4Z" fill="#fff6e6" {...o()} />
+    <path d="M42 14 Q50 6 58 14" fill="#e8505b" {...o(3.5)} />
+    <circle cx="50" cy="38" r="9" fill="#5aa0e6" {...o(3.5)} />
+    <path d="M40 60 H60" {...s('#c9844a', 2)} />
+  </>,
+  plate: <>
+    <ellipse cx="50" cy="56" rx="46" ry="30" fill="#fff6e6" {...o()} />
+    <ellipse cx="50" cy="56" rx="32" ry="19" {...s('#5aa0e6', 2.4)} />
   </>,
   cow: ANIMALS.cow,
   pig: ANIMALS.pig,

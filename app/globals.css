@@ -80,8 +80,10 @@ button:focus-visible, a:focus-visible { outline: 5px solid var(--ink); outline-o
 .tabs button[aria-pressed=false] .art { filter: saturate(.7); }
 .tabs button[aria-pressed=true] { border-bottom-color: var(--page); }
 .book .page {
-  display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: clamp(16px, 3.4vmin, 40px);
-  padding: clamp(24px, 4.5vmin, 52px); overflow-y: auto; scrollbar-width: none;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(12px, 3.4vmin, 40px);
+  /* safe: when the cards overflow and scroll, start at the top instead of clipping the first row */
+  align-content: flex-start; align-content: safe center;
+  padding: clamp(16px, 4.5vmin, 52px); overflow-y: auto; scrollbar-width: none;
 }
 
 /* A game card: a felt patch with its picture and a stitched name label. */
@@ -117,15 +119,63 @@ button:focus-visible, a:focus-visible { outline: 5px solid var(--ink); outline-o
 .choices .patch { width: min(clamp(110px, 22vmin, 200px), 27vw); aspect-ratio: 1; }
 .choices.grid { display: grid; grid-template-columns: repeat(3, auto); }
 .choices .patch.done { background: var(--grain), #fff1c4; }
-.hint { width: clamp(120px, 24vmin, 210px); aspect-ratio: 1; }
+.hint { display: grid; place-items: center; }
+.hint > .art { width: clamp(120px, 24vmin, 210px); height: auto; aspect-ratio: 1; }
+
+/* A cream felt strip that holds a row of small things (to count, to look at). */
+.tray {
+  position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px clamp(6px, 1.4vmin, 14px);
+  padding: 14px 22px; background: var(--grain), var(--felt); border: 4px solid var(--ink); border-radius: 24px; box-shadow: var(--lift);
+}
+.tray::after { content: ""; position: absolute; inset: 7px; border: 2px dashed var(--stitch); border-radius: 17px; pointer-events: none; }
+.tray > .art { width: clamp(40px, 8.5vmin, 76px); height: auto; aspect-ratio: 1; }
+
+/* Big felt numerals (Baloo, cream with an ink outline). */
+.numeral {
+  font-size: clamp(56px, 11vmin, 104px); font-weight: 800; line-height: 1;
+  color: var(--felt); -webkit-text-stroke: .1em var(--ink); paint-order: stroke fill;
+}
+.patch .numeral { color: #5aa0e6; }
+.numeral.small { font-size: clamp(44px, 8vmin, 76px); color: var(--red); }
+.patch > .sized { width: 100%; height: 100%; display: grid; place-items: center; }
+.sized .art { width: calc(var(--s) * 78%); height: auto; aspect-ratio: 1; }
+
+/* Feed teddy */
+.want { display: flex; align-items: center; gap: 10px; min-height: 1em; }
+.want-thing .art { width: clamp(48px, 9vmin, 84px); height: auto; aspect-ratio: 1; }
+.food-item, .on-plate button { padding: 0; border: 0; background: none; aspect-ratio: 1; }
+.food-item { width: clamp(52px, 10vmin, 92px); }
+.food-item.gone { visibility: hidden; }
+.plate { position: relative; width: clamp(230px, 46vmin, 400px); aspect-ratio: 96 / 68; }
+.plate > .art { position: absolute; inset: 0; }
+.on-plate { position: absolute; inset: 16% 15% 20%; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 0 2px; }
+.on-plate button { width: clamp(38px, 7.5vmin, 66px); }
+.nudge .guide-bear[data-mood=happy] { animation: nudge 1.8s ease-in-out infinite; }
+
+/* Rocket launch */
+.sky { position: relative; align-self: stretch; flex: 1; min-height: 300px; }
+.star-btn {
+  position: absolute; z-index: 1; width: clamp(84px, 15vmin, 132px); aspect-ratio: 1; translate: -50% -50%;
+  padding: 0; border: 0; background: none;
+}
+.star-n {
+  position: absolute; inset: 8% 0 0; display: grid; place-items: center;
+  font-size: clamp(30px, 5.6vmin, 50px); font-weight: 800; color: var(--ink);
+}
+.rocket {
+  position: absolute; left: 50%; bottom: 0; width: clamp(80px, 16vmin, 140px); pointer-events: none;
+  translate: -50% calc(var(--climb) * -110%); transition: translate .5s ease-out;
+}
+.rocket.launched { translate: -50% -150vh; transition: translate 2.4s ease-in; }
 
 /* Portrait (phones, upright tablets): width is the scarce side, so size by it and let rows stack. */
 @media (max-aspect-ratio: 1/1) {
-  .card { width: min(40vw, 25vh, 230px); }
+  .card { width: min(38vw, 25vh, 230px); }
+  .card-name { font-size: .9rem; }
   .choices .patch { width: min(38vw, 19vh, 230px); }
   .choices.grid { grid-template-columns: repeat(2, auto); }
   .choices.grid .patch { width: min(36vw, 17vh, 210px); }
-  .hint { width: min(36vw, 18vh, 220px); }
+  .hint > .art { width: min(36vw, 18vh, 220px); }
 }
 
 /* Counting: a big felt numeral, and each counted thing gets its number sewn on. */
@@ -183,6 +233,7 @@ button:focus-visible, a:focus-visible { outline: 5px solid var(--ink); outline-o
 @keyframes hop { 25% { transform: scale(1.06, .92); } 55% { transform: translateY(-12%) scale(.96, 1.05); } 85% { transform: scale(1.03, .97); } }
 @keyframes tilt { 30% { transform: rotate(-9deg); } 60% { transform: rotate(5deg); } }
 @keyframes fly { 15% { opacity: 1; } 70% { opacity: 1; } to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(160deg) scale(1.2); } }
+@keyframes nudge { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-7%) rotate(-3deg); } 90% { transform: none; } }
 @keyframes pop { from { scale: .2; } 60% { scale: 1.15; } }
 
 @media (prefers-reduced-motion: reduce) {

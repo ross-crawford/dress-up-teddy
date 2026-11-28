@@ -22,6 +22,10 @@ export const GAMES: Game[] = [
   g('fun', 'teddy', 'Dress-up teddy', <TeddyBody />),
 
   g('numbers', 'counting', 'Counting', <Felt>{THINGS.apple}</Felt>),
+  g('numbers', 'how-many', 'How many?', <Felt>{ICONS.numbers}</Felt>),
+  g('numbers', 'feed-teddy', 'Feed teddy', <Felt box="2 6 96 96">{ICONS.plate}<g transform="translate(22 14) scale(.56)">{THINGS.banana}</g></Felt>),
+  g('numbers', 'big-small', 'Big and small', <Felt><g transform="translate(-4 22) scale(.66)">{THINGS.apple}</g><g transform="translate(60 52) scale(.38)">{THINGS.apple}</g></Felt>),
+  g('numbers', 'rocket', 'Rocket launch', <Felt>{ICONS.rocket}</Felt>),
 
   g('colours', 'colours', 'Find the colour', <Blob color="#e53935" />),
 
