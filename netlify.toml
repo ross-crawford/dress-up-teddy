@@ -1,3 +1,7 @@
 [build]
   command = "npm run build"
   publish = ".next"
+
+# Explicit so Netlify always runs Next through its runtime (pages + proxy.ts) instead of serving .next as static files.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
