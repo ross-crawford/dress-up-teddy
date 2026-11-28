@@ -150,3 +150,63 @@ test('painting: pick a colour, tap a part', async ({ page }) => {
   await page.getByRole('button', { name: 'New picture' }).click();
   await expect(page.getByRole('button', { name: 'middle' })).toHaveAttribute('fill', '#fff6e6');
 });
+
+const SHAPE_OF = { ball: 'circle', sun: 'circle', clock: 'circle', present: 'square', window: 'square', block: 'square', 'party hat': 'triangle', pizza: 'triangle', tent: 'triangle' };
+
+test('shape hunt: find both things of the shape', async ({ page }) => {
+  const last = await captureSpeech(page);
+  await login(page);
+  await page.goto('/games/shape-hunt');
+  await expect.poll(last).toMatch(/^Find two (\w+)s!$/);
+  const want = (await last()).match(/^Find two (\w+)s!$/)[1];
+  const names = await page.locator('.choices button').evaluateAll(bs => bs.map(b => b.getAttribute('aria-label')));
+  const right = names.filter(n => SHAPE_OF[n] === want);
+  expect(right).toHaveLength(2);
+  for (const n of right) await page.getByRole('button', { name: n, exact: true }).click();
+  expect(await last()).toBe(`Well done! You found two ${want}s!`);
+});
+
+test('odd one out: the different shape', async ({ page }) => {
+  const last = await captureSpeech(page);
+  await login(page);
+  await page.goto('/games/odd-one-out');
+  await expect.poll(last).toBe('Which one is different?');
+  const names = await page.locator('.choices button').evaluateAll(bs => bs.map(b => b.getAttribute('aria-label')));
+  const odd = names.find(n => names.filter(m => m === n).length === 1);
+  const same = names.find(n => n !== odd);
+  await page.locator(`.choices button[aria-label="${same}"]`).first().click();
+  expect(await last()).toBe('Which one is different?');
+  await page.locator(`.choices button[aria-label="${odd}"]`).click();
+  expect(await last()).toMatch(/^Yes! That one is a/);
+});
+
+test('shape sorter: shapes only fit their own hole', async ({ page }) => {
+  const last = await captureSpeech(page);
+  await login(page);
+  await page.goto('/games/shape-sorter');
+  const pieces = page.locator('.sort-items .piece');
+  await expect(pieces).toHaveCount(3);
+  const first = await pieces.first().getAttribute('aria-label');
+  const other = (await page.locator('.hole').evaluateAll(hs => hs.map(h => h.getAttribute('aria-label').split(' ')[0]))).find(n => n !== first);
+  await pieces.first().dragTo(page.getByRole('button', { name: `${other} hole` }));
+  expect(await last()).toContain(`Find the ${first} hole`);
+  for (let i = 0; i < 3; i++) {
+    const n = await pieces.first().getAttribute('aria-label');
+    await pieces.first().dragTo(page.getByRole('button', { name: `${n} hole` }));
+    await expect(pieces).toHaveCount(2 - i);
+  }
+  expect(await last()).toBe('All in! Well done!');
+});
+
+test('build a picture: piece by piece', async ({ page }) => {
+  const last = await captureSpeech(page);
+  await login(page);
+  await page.goto('/games/build');
+  await expect.poll(last).toMatch(/^Let's build a house!/);
+  for (let i = 0; i < 3; i++) {
+    const want = (await last()).match(/Find the (\w+)!$/)[1];
+    await page.getByRole('button', { name: want, exact: true }).click();
+  }
+  expect(await last()).toBe('You built a house!');
+  await expect.poll(last, { timeout: 5000 }).toMatch(/^Let's build an ice cream!/);
+});

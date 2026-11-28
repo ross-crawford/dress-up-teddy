@@ -117,7 +117,7 @@ button:focus-visible, a:focus-visible { outline: 5px solid var(--ink); outline-o
 @media (min-aspect-ratio: 4/3) { .page.game { padding-bottom: clamp(28px, 5vmin, 56px); } }
 .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 3.2vmin, 34px); }
 .choices .patch { width: min(clamp(110px, 22vmin, 200px), 27vw); aspect-ratio: 1; }
-.choices.grid { display: grid; grid-template-columns: repeat(3, auto); }
+.choices.grid { display: grid; grid-template-columns: repeat(var(--cols, 3), auto); }
 .choices .patch.done { background: var(--grain), #fff1c4; }
 .hint { display: grid; place-items: center; }
 .hint > .art { width: clamp(120px, 24vmin, 210px); height: auto; aspect-ratio: 1; }
@@ -199,6 +199,24 @@ button:focus-visible, a:focus-visible { outline: 5px solid var(--ink); outline-o
 .paint-pot::after { inset: 5px; border-radius: 12px; }
 .paint-pot.on { translate: 0 -8px; box-shadow: 0 13px 0 rgb(74 42 26 / .28); }
 
+/* Shape sorter: a blue felt box with dark holes */
+.piece.big { width: clamp(80px, 15vmin, 130px); }
+.sorter {
+  position: relative; display: flex; gap: clamp(12px, 3vmin, 32px); padding: clamp(16px, 3vmin, 28px) clamp(18px, 4vmin, 36px);
+  background: var(--grain), #5aa0e6; border: 4px solid var(--ink); border-radius: 26px; box-shadow: var(--lift);
+}
+.sorter::after { content: ""; position: absolute; inset: 8px; border: 2px dashed #d4efff; border-radius: 18px; pointer-events: none; }
+.hole { position: relative; z-index: 1; width: clamp(80px, 16vmin, 140px); aspect-ratio: 1; padding: 0; border: 0; background: none; }
+.hole.ready:not(.filled) .art { animation: nudge 1.4s ease-in-out infinite; }
+.hole.filled .art { animation: pop .4s ease-out; }
+
+/* Build a picture: pending pieces are faint stitching; the next one marches. */
+.canvas.build { width: min(52vmin, 440px); }
+@media (max-aspect-ratio: 1/1) { .canvas.build { width: min(72vw, 40vh); } }
+.part { stroke-width: 3.5; stroke-dasharray: 9 7; opacity: .65; }
+.part.next { stroke-width: 6.5; opacity: 1; stroke: var(--red); animation: march 1s linear infinite; }
+.part.placed { stroke-dasharray: none; stroke-width: 4.5; opacity: 1; }
+
 /* Portrait (phones, upright tablets): width is the scarce side, so size by it and let rows stack. */
 @media (max-aspect-ratio: 1/1) {
   .card { width: min(38vw, 25vh, 230px); }
@@ -265,6 +283,7 @@ button:focus-visible, a:focus-visible { outline: 5px solid var(--ink); outline-o
 @keyframes tilt { 30% { transform: rotate(-9deg); } 60% { transform: rotate(5deg); } }
 @keyframes fly { 15% { opacity: 1; } 70% { opacity: 1; } to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(160deg) scale(1.2); } }
 @keyframes nudge { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-7%) rotate(-3deg); } 90% { transform: none; } }
+@keyframes march { to { stroke-dashoffset: -26; } }
 @keyframes pop { from { scale: .2; } 60% { scale: 1.15; } }
 
 @media (prefers-reduced-motion: reduce) {

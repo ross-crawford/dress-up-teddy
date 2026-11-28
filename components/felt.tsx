@@ -131,8 +131,8 @@ export const SHAPES: Record<string, string> = {
   heart: 'M50 88 C10 60 4 38 18 22 C30 10 46 16 50 30 C54 16 70 10 82 22 C96 38 90 60 50 88Z',
 };
 const inset = (d: string, c: string) => <path d={d} transform="translate(50 50) scale(.76) translate(-50 -50)" {...s(c, 2.2)} />;
-export const Shape = ({ name }: { name: string }) => (
-  <Felt><path d={SHAPES[name]} fill="#ffd36e" {...o()} />{inset(SHAPES[name], '#c9844a')}</Felt>
+export const Shape = ({ name, color = '#ffd36e' }: { name: string; color?: string }) => (
+  <Felt><path d={SHAPES[name]} fill={color} {...o()} />{inset(SHAPES[name], '#00000045')}</Felt>
 );
 export const ShapeOutline = ({ name }: { name: string }) => (
   <svg viewBox="0 0 100 100" className="art" aria-hidden="true">

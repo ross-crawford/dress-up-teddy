@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { bounce, say } from '@/lib/fx';
+import { an, bounce, say } from '@/lib/fx';
 import { chime, pop } from '@/lib/sound';
 import { COLOURS, COLOUR_NAMES } from '@/lib/palette';
 import { Blob, Felt, INK } from '@/components/felt';
@@ -62,7 +62,7 @@ export default function Paint() {
   const [cheered, setCheered] = useState(false);
   const guide = useGuide();
   const picture = PICTURES[pic];
-  useEffect(() => say(`Let's paint a ${picture.name}! Pick a colour, then tap the picture.`), [pic]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => say(`Let's paint ${an(picture.name)}! Pick a colour, then tap the picture.`), [pic]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function fill(r: Region) {
     pop();

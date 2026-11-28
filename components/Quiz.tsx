@@ -13,7 +13,7 @@ export type Round = {
   hint?: React.ReactNode;            // shown above the choices: a shadow, a scene, a stitched outline…
   praise?: (c: Choice) => string;    // said after each right tap (default "Yes! <name>!")
   done?: string;                     // said after the last right tap (default: the praise)
-  grid?: boolean;                    // lay choices out in a grid rather than one row
+  grid?: number;                     // lay choices out in a grid of this many columns, rather than one row
 };
 
 // The shared "teddy asks, you tap" engine. A miss wobbles and repeats the question; nothing is ever lost.
@@ -52,7 +52,7 @@ export default function Quiz({ category, next }: { category: string; next: (prev
     <GamePage category={category} guide={<Guide {...guide} onTap={() => round && say(round.prompt)} />}>
       {round && <>
         {round.hint && <div className="hint">{round.hint}</div>}
-        <div className={`choices${round.grid ? ' grid' : ''}`}>
+        <div className={`choices${round.grid ? ' grid' : ''}`} style={{ '--cols': round.grid } as React.CSSProperties}>
           {round.choices.map(c => (
             <button key={c.id} className={`patch${found.includes(c.id) ? ' done' : ''}`} aria-label={c.name}
               onClick={e => tap(c, e.currentTarget)}>{c.el}</button>

@@ -15,7 +15,7 @@ function next(prev: Round | null): Round {
     choices: items.map(c => ({ id: c.name, name: c.name, el: <Felt>{c.art}</Felt> })),
     right: c => items.find(i => i.name === c.id)!.colour === want,
     need: 2,
-    grid: true,
+    grid: 3,
     praise: c => `Yes! The ${c.name} is ${want}! Find one more.`,
     done: `Well done! You found both ${want} things!`,
   };

@@ -19,6 +19,9 @@ export function say(text: string) {
 // Roughly how long a spoken line takes, so the next prompt doesn't cut it off.
 export const speakTime = (text: string) => Math.max(1600, text.length * 70);
 
+/** "a house", "an ice cream" */
+export const an = (word: string) => `${/^[aeiou]/i.test(word) ? 'an' : 'a'} ${word}`;
+
 export const shuffle = <T,>(a: readonly T[]) => [...a].sort(() => Math.random() - 0.5);
 export const pick = <T,>(a: readonly T[]) => a[Math.floor(Math.random() * a.length)];
 export const sample = <T,>(a: readonly T[], n: number) => shuffle(a).slice(0, n);

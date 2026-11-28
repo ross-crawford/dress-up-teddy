@@ -1,6 +1,6 @@
 // Every game in the app. Add a game: put its page under app/games/<slug>/ and add one line here.
 // The first game in each topic is the basic one; the rest build on it.
-import { ANIMALS, Blob, Felt, ICONS, Shape, THINGS } from '@/components/felt';
+import { ANIMALS, Blob, Felt, ICONS, SHAPES, Shape, THINGS } from '@/components/felt';
 import { TeddyBody } from '@/components/Guide';
 import { Bowl, Brush, Bucket, OBJECTS } from '@/components/art';
 
@@ -35,6 +35,17 @@ export const GAMES: Game[] = [
   g('colours', 'paint', 'Painting', <Felt><Brush /></Felt>),
 
   g('shapes', 'shapes', 'Find the shape', <Shape name="star" />),
+  g('shapes', 'shape-hunt', 'Shape hunt', <Felt>{OBJECTS.pizza}</Felt>),
+  g('shapes', 'odd-one-out', 'Odd one out', <Felt>
+    {(['circle', 'circle', 'triangle', 'circle'] as const).map((n, i) => (
+      <path key={i} d={SHAPES[n]} transform={`translate(${(i % 2) * 50 + 4} ${Math.floor(i / 2) * 50 + 4}) scale(.42)`} fill={n === 'triangle' ? '#f48fb1' : '#90caf9'} stroke="#4a2a1a" strokeWidth="10" strokeLinejoin="round" />
+    ))}
+  </Felt>),
+  g('shapes', 'shape-sorter', 'Shape sorter', <Felt><rect x="8" y="30" width="84" height="60" rx="8" fill="#5aa0e6" stroke="#4a2a1a" strokeWidth="4.5" />
+    <path d={SHAPES.circle} transform="translate(18 44) scale(.3)" fill="#3a2418" /><path d={SHAPES.triangle} transform="translate(52 44) scale(.3)" fill="#3a2418" />
+    <path d={SHAPES.star} transform="translate(30 0) scale(.4)" fill="#ffd36e" stroke="#4a2a1a" strokeWidth="10" strokeLinejoin="round" /></Felt>),
+  g('shapes', 'build', 'Build a picture', <Felt><path d={SHAPES.square} transform="translate(24 46) scale(.52 .46)" fill="#ffd36e" stroke="#4a2a1a" strokeWidth="9" />
+    <path d={SHAPES.triangle} transform="translate(16 10) scale(.68 .4)" fill="#e53935" stroke="#4a2a1a" strokeWidth="9" strokeLinejoin="round" /></Felt>),
 
   g('animals', 'animals', 'Animal sounds', <Felt>{ANIMALS.pig}</Felt>),
 ];
