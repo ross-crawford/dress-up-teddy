@@ -1,8 +1,10 @@
 const { test, expect } = require('@playwright/test');
+const { login } = require('./helpers');
 
 test('dress, surprise, bath, bedtime', async ({ page }) => {
+  await login(page);
   await page.clock.install();
-  await page.goto('/');
+  await page.goto('/games/teddy/index.html');
   // Wait past the 300ms tap debounce between taps.
   const tap = async sel => { await page.locator(sel).click(); await page.waitForTimeout(350); };
   const layer = slot => page.locator(`#teddy [data-slot="${slot}"]`);

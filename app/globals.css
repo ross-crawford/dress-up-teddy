@@ -1,0 +1,40 @@
+/* Functional styles only; the visual design overhaul comes later. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: system-ui, sans-serif; background: #8fc9b9; color: #4a2a1a;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; overscroll-behavior: none;
+}
+button { font: inherit; cursor: pointer; border: 4px solid #4a2a1a; border-radius: 24px; background: #fff; color: inherit; }
+button:focus-visible, a:focus-visible { outline: 4px solid #1e88e5; outline-offset: 4px; }
+
+.unlock { min-height: 100%; display: grid; place-content: center; justify-items: center; gap: 24px; }
+.unlock h1 { margin: 0; font-size: 1.4rem; }
+.dots { display: flex; gap: 16px; }
+.dots span { width: 20px; height: 20px; border-radius: 50%; border: 3px solid #4a2a1a; }
+.dots .on { background: #4a2a1a; }
+.keypad { display: grid; grid-template-columns: repeat(3, 80px); gap: 14px; }
+.keypad button { height: 80px; font-size: 2rem; border-radius: 50%; }
+.keypad button:last-child { grid-column: 2; }
+
+.hub { min-height: 100%; display: flex; flex-direction: column; gap: 24px; padding: 24px; }
+.tabs { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.tabs button { width: 90px; height: 90px; font-size: 3rem; opacity: .6; }
+.tabs button[aria-pressed=true] { opacity: 1; background: #ffd36e; }
+.tiles { flex: 1; display: flex; gap: 24px; justify-content: center; align-content: center; flex-wrap: wrap; }
+.tile {
+  width: 200px; height: 200px; display: grid; place-items: center; font-size: 7rem; text-decoration: none;
+  background: #fff; border: 4px solid #4a2a1a; border-radius: 32px;
+}
+
+.game { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 90px 24px 24px; }
+.prompt { width: 160px; height: 160px; font-size: 4rem; display: grid; place-items: center; }
+.choices { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+.choices.grid { display: grid; grid-template-columns: repeat(3, auto); }
+.choices button { width: 170px; height: 170px; font-size: 6rem; display: grid; place-items: center; padding: 10px; }
+.choices button.done { background: #ffd36e; }
+.count { font-size: 5rem; font-weight: bold; height: 6rem; }
+.blob { width: 120px; height: 120px; border-radius: 50%; border: 4px solid #4a2a1a; }
+.shape { width: 100%; height: 100%; }
+.outline { width: 100%; height: 100%; }
+.outline .shape g { stroke-dasharray: 10 8; }

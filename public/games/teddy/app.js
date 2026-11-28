@@ -1,4 +1,4 @@
-import { ANCHORS, SLOTS, BAR, ITEMS, PYJAMAS, CLIPS } from './data.js';
+import { ANCHORS, SLOTS, BAR, ITEMS, PYJAMAS } from './data.js';
 import { art, teddySVG, rugSVG, buntingTile, feltDefs, furTones } from './art.js';
 import { play, unlock, setVolume } from './audio.js';
 
@@ -230,12 +230,5 @@ document.addEventListener('dblclick', e => e.preventDefault());
 document.addEventListener('gesturestart', e => e.preventDefault()); // iOS pinch
 document.addEventListener('touchmove', e => { if (!inDialog(e)) e.preventDefault(); }, { passive: false });
 addEventListener('popstate', () => history.pushState(null, '', location.href)); // Android back button
-
-// Offline: SW caches core files itself; we hand it the data-driven assets.
-navigator.serviceWorker?.register('sw.js');
-navigator.serviceWorker?.ready.then(r => r.active?.postMessage([
-  ...ITEMS.filter(i => i.img).map(i => i.img),
-  ...CLIPS.map(c => `audio/${c}.mp3`),
-]));
 
 render();
