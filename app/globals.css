@@ -168,6 +168,37 @@ button:focus-visible, a:focus-visible { outline: 5px solid var(--ink); outline-o
 }
 .rocket.launched { translate: -50% -150vh; transition: translate 2.4s ease-in; }
 
+/* Draggable pieces (useDrop): lifted while dragging; a dashed ring when picked up by tap. */
+.piece { position: relative; width: clamp(64px, 12vmin, 104px); aspect-ratio: 1; padding: 4px; border: 0; background: none; touch-action: none; cursor: grab; }
+.piece > .art { pointer-events: none; }
+.piece.dragging { z-index: 20; scale: 1.15; cursor: grabbing; filter: drop-shadow(0 8px 0 rgb(74 42 26 / .25)); }
+.piece[aria-pressed=true] { outline: 4px dashed var(--ink); outline-offset: 2px; border-radius: 18px; }
+
+/* Colour sorting */
+.sort-items { min-height: calc(clamp(64px, 12vmin, 104px) + 36px); min-width: 50%; }
+.buckets { display: flex; gap: clamp(14px, 4vmin, 48px); }
+.bucket { position: relative; width: clamp(96px, 20vmin, 180px); aspect-ratio: 1; padding: 0; border: 0; background: none; }
+.bucket > .art { position: relative; z-index: 1; }
+.bucket.ready > .art { animation: nudge 1.4s ease-in-out infinite; }
+.in-bucket { position: absolute; inset: -8% 14% auto; display: flex; justify-content: center; pointer-events: none; }
+.in-bucket .art { width: 40%; height: auto; aspect-ratio: 1; margin: 0 -8%; }
+
+/* Mixing paint */
+.sum { display: flex; align-items: center; gap: clamp(6px, 2vmin, 20px); }
+.slot { width: clamp(64px, 13vmin, 120px); aspect-ratio: 1; display: grid; place-items: center; border: 3px dashed rgb(74 42 26 / .4); border-radius: 50%; }
+.op { font-size: clamp(36px, 8vmin, 72px); font-weight: 800; line-height: 1; color: var(--felt); -webkit-text-stroke: .1em var(--ink); paint-order: stroke fill; }
+.bowl { width: clamp(100px, 22vmin, 200px); aspect-ratio: 1; }
+.bowl.full { animation: pop .45s ease-out; }
+
+/* Painting */
+.canvas { width: min(64vmin, 520px); max-width: 100%; aspect-ratio: 1; overflow: visible; }
+.region { cursor: pointer; transition: fill .15s; }
+.region:focus-visible { outline: none; stroke-width: 5; }
+.palette { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(8px, 1.6vmin, 14px); }
+.paint-pot { width: clamp(54px, 10vmin, 88px); aspect-ratio: 1; border-radius: 18px; }
+.paint-pot::after { inset: 5px; border-radius: 12px; }
+.paint-pot.on { translate: 0 -8px; box-shadow: 0 13px 0 rgb(74 42 26 / .28); }
+
 /* Portrait (phones, upright tablets): width is the scarce side, so size by it and let rows stack. */
 @media (max-aspect-ratio: 1/1) {
   .card { width: min(38vw, 25vh, 230px); }

@@ -2,6 +2,7 @@
 // The first game in each topic is the basic one; the rest build on it.
 import { ANIMALS, Blob, Felt, ICONS, Shape, THINGS } from '@/components/felt';
 import { TeddyBody } from '@/components/Guide';
+import { Bowl, Brush, Bucket, OBJECTS } from '@/components/art';
 
 export const APP_NAME = 'Robyn’s Games';
 
@@ -28,6 +29,10 @@ export const GAMES: Game[] = [
   g('numbers', 'rocket', 'Rocket launch', <Felt>{ICONS.rocket}</Felt>),
 
   g('colours', 'colours', 'Find the colour', <Blob color="#e53935" />),
+  g('colours', 'colour-hunt', 'Colour hunt', <Felt>{OBJECTS.flower}</Felt>),
+  g('colours', 'mix', 'Mixing paint', <Felt><Bowl color="#fb8c00" /></Felt>),
+  g('colours', 'sort', 'Colour sorting', <Felt><Bucket color="#1e88e5" /></Felt>),
+  g('colours', 'paint', 'Painting', <Felt><Brush /></Felt>),
 
   g('shapes', 'shapes', 'Find the shape', <Shape name="star" />),
 
