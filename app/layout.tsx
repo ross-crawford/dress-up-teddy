@@ -5,7 +5,7 @@ import './globals.css';
 
 const baloo = Baloo_2({ subsets: ['latin'], weight: ['600', '800'], variable: '--font-baloo' });
 
-export const metadata: Metadata = { title: 'Games' };
+export const metadata: Metadata = { title: 'Robyn’s Games' };
 export const viewport: Viewport = {
   width: 'device-width', initialScale: 1, maximumScale: 1, userScalable: false, viewportFit: 'cover', themeColor: '#8fc9b9',
 };

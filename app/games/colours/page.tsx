@@ -1,11 +1,19 @@
 'use client';
-import Pick from '@/components/Pick';
+import Quiz, { type Round } from '@/components/Quiz';
 import { Blob } from '@/components/felt';
+import { COLOURS, COLOUR_NAMES, type ColourName } from '@/lib/palette';
+import { pickOther, withAnswer } from '@/lib/fx';
 
-const COLOURS = { red: '#e53935', blue: '#1e88e5', yellow: '#fdd835', green: '#43a047', orange: '#fb8c00', purple: '#8e24aa', pink: '#f06292' };
-
-const items = Object.entries(COLOURS).map(([name, c]) => ({ name, el: <Blob color={c} /> }));
+// Basic: "Find red" from three felt colour blobs.
+function next(prev: Round | null): Round {
+  const answer = pickOther(COLOUR_NAMES, prev?.choices.find(prev.right)?.name as ColourName | undefined);
+  return {
+    prompt: `Find ${answer}`,
+    choices: withAnswer(COLOUR_NAMES, answer, 3).map(n => ({ id: n, name: n, el: <Blob color={COLOURS[n]} /> })),
+    right: c => c.name === answer,
+  };
+}
 
 export default function Colours() {
-  return <Pick category="colours" items={items} prompt={n => `Find ${n}`} />;
+  return <Quiz category="colours" next={next} />;
 }

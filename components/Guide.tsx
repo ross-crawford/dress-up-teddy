@@ -9,6 +9,12 @@ const FACE = { happy: 'happy', yay: 'giggle', hmm: 'surprised' };
 const FUR = '#e0a050';
 const [furLight, furDark] = furTones(FUR);
 const bear = teddySVG();
+const furVars = { '--fur': FUR, '--fur-light': furLight, '--fur-dark': furDark } as React.CSSProperties;
+
+/** Teddy's whole body. face: happy | giggle | surprised | yawn | sleepy (the faces drawn in art.js). */
+export const TeddyBody = ({ face = 'happy', className = '' }: { face?: string; className?: string }) => (
+  <span className={`teddy-body ${className}`} data-face={face} style={furVars} dangerouslySetInnerHTML={{ __html: bear }} />
+);
 
 export function useGuide() {
   const [mood, setMood] = useState<Mood>('happy');
@@ -27,9 +33,9 @@ export function useGuide() {
 export function Guide({ mood, beat, onTap }: { mood: Mood; beat: number; onTap?: () => void }) {
   return (
     <button className="guide" aria-label="Teddy: say it again" onClick={onTap}>
-      <span key={beat} className="guide-bear" data-mood={mood} data-face={FACE[mood]}
-        style={{ '--fur': FUR, '--fur-light': furLight, '--fur-dark': furDark } as React.CSSProperties}
-        dangerouslySetInnerHTML={{ __html: bear }} />
+      <span key={beat} className="guide-bear" data-mood={mood}>
+        <TeddyBody face={FACE[mood]} />
+      </span>
       {mood === 'yay' && (
         <span key={`s${beat}`} className="sparks">
           {['#ffd36e', '#f48fb1', '#5aa0e6'].map(c => (

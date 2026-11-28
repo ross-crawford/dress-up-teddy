@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { unlock } from './actions';
 import { wobble } from '@/lib/fx';
+import { APP_NAME } from '@/lib/games';
 
 // Grown-ups' gate: the same felt world, dimmed, with sewing-button keys.
 export default function Unlock() {
@@ -23,6 +24,7 @@ export default function Unlock() {
   return (
     <div className="room dim">
       <main className="panel unlock">
+        <p className="app-name">{APP_NAME}</p>
         <h1>Grown-ups only</h1>
         <p>{wrong ? 'That code didn’t match. Try again.' : 'Enter the 4-digit code'}</p>
         <div className="dots" aria-label={`${code.length} of 4 digits entered`}>

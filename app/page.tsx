@@ -1,19 +1,14 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { CATEGORIES, GAMES } from '@/lib/games';
-import { Felt, ICONS } from '@/components/felt';
-import { teddySVG, furTones, buntingTile } from '@/public/games/teddy/art.js';
+import { APP_NAME, CATEGORIES, GAMES } from '@/lib/games';
+import { Felt } from '@/components/felt';
+import { buntingTile } from '@/public/games/teddy/art.js';
 
-const [furLight, furDark] = furTones('#e0a050');
 const bunting = `url("data:image/svg+xml,${encodeURIComponent(buntingTile())}")`;
 
-const TileArt = ({ icon }: { icon: string }) => icon === 'teddy'
-  ? <span className="tile-teddy" style={{ '--fur': '#e0a050', '--fur-light': furLight, '--fur-dark': furDark } as React.CSSProperties}
-      dangerouslySetInnerHTML={{ __html: teddySVG() }} />
-  : <Felt>{ICONS[icon]}</Felt>;
-
-// The hub is a felt quiet book: one coloured tab per topic, and the open tab's page holds its games.
+// The hub is Robyn's felt quiet book: a sewn-on name tag, one coloured tab per topic,
+// and the open tab's page holds its games as labelled felt cards.
 export default function Hub() {
   const [tab, setTab] = useState(CATEGORIES[0].id);
   const page = CATEGORIES.find(c => c.id === tab)!.page;
@@ -21,18 +16,24 @@ export default function Hub() {
     <div className="room">
       <div className="bunting" style={{ backgroundImage: bunting }} />
       <main className="book">
-        <nav className="tabs">
-          {CATEGORIES.map(c => (
-            <button key={c.id} aria-label={c.name} aria-pressed={tab === c.id} onClick={() => setTab(c.id)}
-              style={{ '--page': c.page } as React.CSSProperties}>
-              <Felt>{ICONS[c.icon]}</Felt>
-            </button>
-          ))}
-        </nav>
+        <header className="book-head">
+          <h1 className="name-tag">{APP_NAME}</h1>
+          <nav className="tabs">
+            {CATEGORIES.map(c => (
+              <button key={c.id} aria-label={c.name} aria-pressed={tab === c.id} onClick={() => setTab(c.id)}
+                style={{ '--page': c.page } as React.CSSProperties}>
+                <Felt>{c.icon}</Felt>
+              </button>
+            ))}
+          </nav>
+        </header>
         <section className="page" style={{ '--page': page } as React.CSSProperties}>
           {GAMES.filter(g => g.category === tab).map(g => (
             // Client-side Link keeps the tap's user activation, which speech needs on the next page.
-            <Link key={g.href} href={g.href} aria-label={g.name} className="patch tile"><TileArt icon={g.icon} /></Link>
+            <Link key={g.href} href={g.href} className="patch card">
+              <span className="card-art">{g.art}</span>
+              <span className="card-name">{g.name}</span>
+            </Link>
           ))}
         </section>
       </main>

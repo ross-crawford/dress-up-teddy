@@ -26,14 +26,15 @@ test('hub opens every game, and home needs a 2s hold', async ({ page }) => {
   await login(page);
   for (const [tab, game, url] of [
     ['Fun', 'Dress-up teddy', /teddy\/index\.html$/], ['Numbers', 'Counting', /counting$/],
-    ['Colours', 'Colours', /colours$/], ['Shapes', 'Shapes', /shapes$/], ['Animals', 'Animal sounds', /animals$/],
+    ['Colours', 'Find the colour', /colours$/], ['Shapes', 'Find the shape', /shapes$/], ['Animals', 'Animal sounds', /animals$/],
   ]) {
     await page.getByRole('button', { name: tab }).click();
     await page.getByRole('link', { name: game }).click();
     await expect(page).toHaveURL(url);
     const home = page.getByRole('button', { name: 'Home (press and hold)' });
-    await home.click(); // a quick tap does nothing
+    await home.click(); // a quick tap does nothing, and the ring empties again
     await expect(page).toHaveURL(url);
+    await expect(home).toHaveCSS('--p', '0');
     await home.hover();
     await page.mouse.down();
     await page.waitForURL('/', { timeout: 4000 });
