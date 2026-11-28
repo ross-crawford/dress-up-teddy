@@ -2,7 +2,7 @@
 // The first game in each topic is the basic one; the rest build on it.
 import { ANIMALS, Blob, Felt, ICONS, SHAPES, Shape, THINGS } from '@/components/felt';
 import { TeddyBody } from '@/components/Guide';
-import { Bowl, Brush, Bucket, OBJECTS } from '@/components/art';
+import { ALL_ANIMALS, Bowl, Brush, Bucket, FOODS, HOMES, OBJECTS } from '@/components/art';
 
 export const APP_NAME = 'Robyn’s Games';
 
@@ -48,6 +48,10 @@ export const GAMES: Game[] = [
     <path d={SHAPES.triangle} transform="translate(16 10) scale(.68 .4)" fill="#e53935" stroke="#4a2a1a" strokeWidth="9" strokeLinejoin="round" /></Felt>),
 
   g('animals', 'animals', 'Animal sounds', <Felt>{ANIMALS.pig}</Felt>),
+  g('animals', 'who-said', 'Who said that?', <Felt>{ALL_ANIMALS.frog}</Felt>),
+  g('animals', 'shadows', 'Animal shadows', <span className="shadow"><Felt>{ALL_ANIMALS.cat}</Felt></span>),
+  g('animals', 'dinner', 'Dinner time', <Felt>{FOODS.bone}</Felt>),
+  g('animals', 'homes', 'Animal homes', <Felt>{HOMES.barn}</Felt>),
 ];
 
 export const pageColour = (category: string) => CATEGORIES.find(c => c.id === category)!.page;

@@ -278,3 +278,6 @@ export const NewPage = () => <>
   <rect x="30" y="14" width="52" height="66" rx="4" fill="#fff6e6" {...o()} />
   <path d="M56 34 V60 M43 47 H69" {...o(6)} />
 </>;
+
+/** Every animal face we can draw, by name. */
+export const ALL_ANIMALS: Record<string, ReactNode> = { ...ANIMALS, ...MORE_ANIMALS };

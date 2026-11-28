@@ -92,6 +92,7 @@ button:focus-visible, a:focus-visible { outline: 5px solid var(--ink); outline-o
 .card-art { width: 82%; aspect-ratio: 1; display: grid; place-items: center; }
 .card-art > .art { width: 100%; height: 100%; }
 .card-art > .teddy-body { width: 108%; margin-top: -6%; }
+.card-art > .shadow { width: 100%; height: 100%; }
 .card-name {
   align-self: stretch; margin: 8px -12px 0; padding: 8px 6px 10px; border-top: 2.5px dashed var(--stitch);
   font-size: clamp(.95rem, 2.3vmin, 1.25rem); font-weight: 800; line-height: 1.15; text-align: center; text-wrap: balance;
@@ -120,7 +121,10 @@ button:focus-visible, a:focus-visible { outline: 5px solid var(--ink); outline-o
 .choices.grid { display: grid; grid-template-columns: repeat(var(--cols, 3), auto); }
 .choices .patch.done { background: var(--grain), #fff1c4; }
 .hint { display: grid; place-items: center; }
-.hint > .art { width: clamp(120px, 24vmin, 210px); height: auto; aspect-ratio: 1; }
+.hint > .art, .hint-art { width: clamp(120px, 24vmin, 210px); height: auto; aspect-ratio: 1; }
+.hint-art { display: block; }
+/* Animal shadows: the same felt art, blacked out. */
+.shadow .art { filter: brightness(0); opacity: .78; }
 
 /* A cream felt strip that holds a row of small things (to count, to look at). */
 .tray {
@@ -219,12 +223,12 @@ button:focus-visible, a:focus-visible { outline: 5px solid var(--ink); outline-o
 
 /* Portrait (phones, upright tablets): width is the scarce side, so size by it and let rows stack. */
 @media (max-aspect-ratio: 1/1) {
-  .card { width: min(38vw, 25vh, 230px); }
+  .card { width: min(calc(50% - 8px), 25vh, 230px); }
   .card-name { font-size: .9rem; }
   .choices .patch { width: min(38vw, 19vh, 230px); }
   .choices.grid { grid-template-columns: repeat(2, auto); }
   .choices.grid .patch { width: min(36vw, 17vh, 210px); }
-  .hint > .art { width: min(36vw, 18vh, 220px); }
+  .hint > .art, .hint-art { width: min(36vw, 18vh, 220px); }
 }
 
 /* Counting: a big felt numeral, and each counted thing gets its number sewn on. */

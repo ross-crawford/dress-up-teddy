@@ -210,3 +210,32 @@ test('build a picture: piece by piece', async ({ page }) => {
   expect(await last()).toBe('You built a house!');
   await expect.poll(last, { timeout: 5000 }).toMatch(/^Let's build an ice cream!/);
 });
+
+test('animal games: who said, shadows, dinner, homes', async ({ page }) => {
+  const last = await captureSpeech(page);
+  await login(page);
+  const SAYS = { moo: 'cow', 'oink oink': 'pig', 'woof woof': 'dog', meow: 'cat', 'quack quack': 'duck', baa: 'sheep', ribbit: 'frog', 'tweet tweet': 'bird', 'twit twoo': 'owl', 'squeak squeak': 'mouse' };
+  await page.goto('/games/who-said');
+  await expect.poll(last).toMatch(/Who says (.+)\?$/);
+  const who = SAYS[(await last()).match(/Who says (.+)\?$/)[1]];
+  await page.getByRole('button', { name: who, exact: true }).click();
+  expect(await last()).toMatch(new RegExp(`^Yes! The ${who} says`));
+
+  const EATS = { cow: 'grass', dog: 'bone', rabbit: 'carrot', mouse: 'cheese', cat: 'fish', pig: 'apple' };
+  await page.goto('/games/dinner');
+  await expect.poll(last).toMatch(/^What does the (\w+) eat\?$/);
+  const eater = (await last()).match(/^What does the (\w+) eat\?$/)[1];
+  await page.getByRole('button', { name: EATS[eater], exact: true }).click();
+  expect(await last()).toMatch(/love|eat/);
+
+  const LIVES = { fish: 'pond', duck: 'pond', frog: 'pond', cow: 'farm', pig: 'farm', sheep: 'farm', bird: 'tree', owl: 'tree' };
+  await page.goto('/games/homes');
+  await expect.poll(last).toMatch(/^Where does the (\w+) live\?$/);
+  const liver = (await last()).match(/^Where does the (\w+) live\?$/)[1];
+  await page.getByRole('button', { name: LIVES[liver], exact: true }).click();
+  expect(await last()).toMatch(new RegExp(`^Yes! The ${liver} lives`));
+
+  await page.goto('/games/shadows');
+  await expect.poll(last).toBe('Whose shadow is this?');
+  await expect(page.locator('.hint .shadow')).toBeVisible();
+});
